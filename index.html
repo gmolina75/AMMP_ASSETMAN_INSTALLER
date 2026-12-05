@@ -470,12 +470,12 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 8l-4 4 4 4"/><path d="M17 8l4 4-4 4"/><path d="M14 4l-4 16"/></svg>
               Ver configuración
             </a>
-            <a class="btn secondary" href="https://github.com/gmolina75/AMMP_ASSETMAN_INSTALLER/releases/download/v1.8.8.0/AssetMan-1.8.8.0.zip" target="_blank" rel="noopener noreferrer">
-              Descargar 1.8.8.0
+            <a class="btn secondary" href="https://github.com/gmolina75/AMMP_ASSETMAN_INSTALLER/releases/download/v1.8.9.0/AssetMan-1.8.9.0.zip" target="_blank" rel="noopener noreferrer">
+              Descargar 1.8.9.0
             </a>
           </div>
           <div class="facts" aria-label="Resumen del agente">
-            <div class="fact"><strong>1.8.8.0</strong><span>Versión del ensamblado</span></div>
+            <div class="fact"><strong>1.8.9.0</strong><span>Versión del ensamblado</span></div>
             <div class="fact"><strong>4.8.1</strong><span>.NET Framework</span></div>
             <div class="fact"><strong>1:N</strong><span>Relaciones por HARDWARE_ID</span></div>
           </div>
@@ -636,11 +636,15 @@
   /p:Platform="Any CPU"</pre>
           </article>
           <article class="ops-card">
-            <h3>Ejecución programada</h3>
-            <p>El agente intenta crear AssetManagerNet_executer con LogonTrigger para ejecutarse al iniciar sesión.</p>
-            <pre>.\AMMP_ASSETMAN_PROCESS.exe
-{endpoint}/u/1.ashx
-AssetManagerNet_executer</pre>
+            <h3>Instalación</h3>
+            <p>Distribución portátil, sin instalador gráfico.</p>
+            <ol>
+              <li>Descargue el ZIP 1.8.9.0.</li>
+              <li>Extraiga todos los archivos en una carpeta.</li>
+              <li>Ejecute <strong>AMMP_ASSETMAN_PROCESS.exe</strong>.</li>
+              <li>Configure el endpoint y token en el primer arranque.</li>
+            </ol>
+            <p>Use permisos de administrador si necesita crear la tarea programada <strong>AssetManagerNet_executer</strong>.</p>
           </article>
         </div>
       </div>
@@ -650,7 +654,7 @@ AssetManagerNet_executer</pre>
   <footer class="footer">
     <div class="wrap">
       <strong>AssetMan.net | Inventario técnico para Aurora SFA</strong>
-      <span class="version">AMMP_ASSETMAN_PROCESS 1.8.8.0</span>
+      <span class="version">AMMP_ASSETMAN_PROCESS 1.8.9.0</span>
     </div>
   </footer>
 

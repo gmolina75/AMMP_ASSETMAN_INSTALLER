@@ -397,6 +397,8 @@
     .download-guide li { padding-left: 5px; margin-bottom: 14px; }
     .download-guide p { color: #344256; }
     .download-guide code { overflow-wrap: anywhere; }
+    .download-guide pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    #actualizar { margin: 28px 0 8px; scroll-margin-top: 90px; }
     .download-note {
       margin: 24px 0 0;
       padding: 16px 18px;
@@ -536,6 +538,10 @@
             <h3>¿Qué hace?</h3>
             <p>Recopila información del equipo, como hardware, software, red, servicios y eventos, y envía el inventario al endpoint configurado. También puede recopilar ubicación e historial de navegación cuando estén disponibles; consulta la política de privacidad de tu organización antes de ejecutarlo.</p>
             <p class="download-note"><strong>Actualizaciones:</strong> el ZIP es portátil y no se actualiza por sí solo. La actualización automática requiere una instalación administrada configurada por un administrador con un certificado confiable.</p>
+            <h3 id="actualizar">Actualizar una instalación administrada</h3>
+            <p>Abre Windows PowerShell como administrador y ejecuta este comando para buscar e instalar la última versión firmada:</p>
+            <pre><code>powershell.exe -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File "$env:ProgramFiles\AssetMan.net\updates\Update-AssetMan.ps1"</code></pre>
+            <p>Espera el resultado en la consola. Si ya está actualizado, no se instalará nada. Este comando requiere una instalación administrada existente y conexión a GitHub; no sirve para el ZIP portátil ni realiza la instalación inicial.</p>
           </div>
         </div>
       </div>

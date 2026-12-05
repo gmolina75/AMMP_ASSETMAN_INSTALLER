@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AssetMan.net | AMMP_ASSETMAN_PROCESS</title>
+  <meta name="description" content="Página ejecutiva y técnica del agente AMMP_ASSETMAN_PROCESS para inventario de activos Windows, gemelo digital y operación segura.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="canonical" href="https://gmolina75.github.io/AMMP_ASSETMAN_PROCESS/">
+  <link rel="icon" type="image/png" href="3994368_gps_navigation_position_positioning_tracking_icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="AssetMan.net | Inventario técnico de activos Windows">
+  <meta property="og:description" content="Agente de inventario para gemelos digitales de computadores y operación segura en Windows.">
+  <meta property="og:url" content="https://gmolina75.github.io/AMMP_ASSETMAN_PROCESS/">
+  <meta property="og:image" content="https://gmolina75.github.io/AMMP_ASSETMAN_PROCESS/3994368_gps_navigation_position_positioning_tracking_icon.png">
+  <style>
+    :root {
+      --ink: #0b1220;
+      --muted: #5d6a7c;
+      --soft: #eef4f8;
+      --line: #d8e3ea;
+      --blue: #1769ff;
+      --teal: #00a6a6;
+      --green: #16a36a;
+      --amber: #c87918;
+      --red: #d14343;
+      --panel: #ffffff;
+      --panel-2: #f7fafc;
+      --shadow: 0 22px 60px rgba(13, 32, 55, .13);
+      --radius: 8px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fbfdff;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.55;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(216, 227, 234, .78);
+      background: rgba(251, 253, 255, .92);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 230px;
+      font-weight: 760;
+      letter-spacing: 0;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      box-shadow: 0 10px 24px rgba(23, 105, 255, .18);
+    }
+
+    .brand span small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 650;
+      margin-top: -3px;
+    }
+
+    .navlinks {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #243447;
+    }
+
+    .navlinks a {
+      padding: 10px 11px;
+      border-radius: 8px;
+    }
+
+    .navlinks a:hover { background: #edf5fb; }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      align-items: center;
+      padding: 68px 0 34px;
+      background:
+        linear-gradient(110deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.91) 42%, rgba(238,248,250,.78) 100%),
+        radial-gradient(circle at 78% 35%, rgba(23,105,255,.16), transparent 34%),
+        linear-gradient(135deg, #fafdff 0%, #eef7fa 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(360px, .98fr);
+      gap: 54px;
+      align-items: center;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      font-size: clamp(42px, 6vw, 78px);
+      line-height: .96;
+      letter-spacing: 0;
+      margin-bottom: 22px;
+    }
+
+    .lead {
+      max-width: 690px;
+      color: #344256;
+      font-size: clamp(18px, 2vw, 22px);
+      line-height: 1.48;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 760;
+      cursor: pointer;
+    }
+
+    .btn.primary { background: var(--ink); color: #fff; box-shadow: 0 14px 30px rgba(11,18,32,.18); }
+    .btn.secondary { background: #fff; border-color: var(--line); color: #182538; }
+    .btn svg { width: 18px; height: 18px; }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 710px;
+    }
+
+    .fact {
+      border-left: 3px solid var(--blue);
+      padding: 4px 0 4px 13px;
+    }
+
+    .fact strong { display: block; font-size: 22px; line-height: 1; }
+    .fact span { color: var(--muted); font-size: 13px; font-weight: 650; }
+
+    .console {
+      background: #0b1220;
+      color: #d9f5ff;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .console-head {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      background: #111c30;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      color: #9db0c6;
+      font-size: 12px;
+      font-weight: 760;
+    }
+
+    .lights { display: flex; gap: 7px; }
+    .lights i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .lights i:nth-child(1) { background: #ff6b6b; }
+    .lights i:nth-child(2) { background: #ffd166; }
+    .lights i:nth-child(3) { background: #4dd599; }
+
+    .console-body { padding: 22px; font-family: Consolas, "Courier New", monospace; font-size: 13px; }
+    .line { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+    .line:last-child { border-bottom: 0; }
+    .prompt { color: #6ee7b7; min-width: 74px; }
+    .path { color: #96c7ff; }
+    .ok { color: #6ee7b7; }
+    .warn { color: #ffd166; }
+
+    section { padding: 88px 0; }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, .74fr) minmax(280px, .26fr);
+      gap: 36px;
+      align-items: end;
+      margin-bottom: 38px;
+    }
+
+    h2 { font-size: clamp(30px, 4vw, 48px); line-height: 1.06; margin-bottom: 14px; letter-spacing: 0; }
+    .section-head p, .muted { color: var(--muted); }
+    .section-note {
+      border-left: 3px solid var(--teal);
+      padding-left: 15px;
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .step, .card, .privacy-item, .field, .source, .ops-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 28px rgba(13, 32, 55, .06);
+    }
+
+    .step { padding: 22px; position: relative; overflow: hidden; }
+    .step::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--blue), var(--teal));
+    }
+
+    .num { color: var(--blue); font-weight: 850; font-size: 13px; }
+    .step h3, .card h3, .ops-card h3 { font-size: 18px; margin: 9px 0 8px; }
+    .step p, .card p, .ops-card p { color: var(--muted); font-size: 14px; margin-bottom: 0; }
+
+    .matrix {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .side-panel {
+      align-self: start;
+      position: sticky;
+      top: 96px;
+      background: #0f1b2d;
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .side-panel h3 { margin: 0 0 14px; font-size: 18px; }
+    .filter {
+      width: 100%;
+      min-height: 42px;
+      margin-bottom: 10px;
+      padding: 0 12px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 8px;
+      color: #fff;
+      background: rgba(255,255,255,.08);
+      font: inherit;
+      font-size: 14px;
+    }
+
+    .filter::placeholder { color: #9eb0c5; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .chip {
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 8px;
+      background: rgba(255,255,255,.06);
+      color: #dcecff;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 760;
+      cursor: pointer;
+    }
+
+    .chip.active { background: #fff; color: #102038; }
+    .fields {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field { padding: 16px; min-height: 116px; }
+    .field strong { display: block; font-size: 15px; margin-bottom: 6px; }
+    .field span { color: var(--muted); font-size: 13px; display: block; }
+    .tag {
+      display: inline-flex;
+      margin-top: 12px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      background: #eef5ff;
+      color: #1554bd;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .diagram {
+      background: #0c1526;
+      color: #e8f2ff;
+      border-radius: var(--radius);
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .node {
+      min-height: 128px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: var(--radius);
+      padding: 18px;
+      background: rgba(255,255,255,.05);
+    }
+
+    .node img { width: 38px; height: 38px; border-radius: 8px; margin-bottom: 12px; }
+    .node strong { display: block; font-size: 17px; margin-bottom: 6px; }
+    .node span { color: #aebdd0; font-size: 13px; }
+    .arrow { color: #63e6be; font-size: 28px; font-weight: 300; }
+
+    .privacy {
+      background: linear-gradient(180deg, #f4f9fc 0%, #fbfdff 100%);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .privacy-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .privacy-item { padding: 18px; }
+    .risk { width: 34px; height: 4px; border-radius: 999px; margin-bottom: 14px; background: var(--red); }
+    .privacy-item:nth-child(4) .risk, .privacy-item:nth-child(5) .risk { background: var(--amber); }
+    .privacy-item strong { display: block; margin-bottom: 7px; }
+    .privacy-item span { color: var(--muted); font-size: 13px; }
+
+    .sources {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .source { padding: 18px; display: flex; gap: 13px; align-items: flex-start; }
+    .icon {
+      flex: 0 0 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--blue);
+    }
+
+    .source:nth-child(2n) .icon { background: var(--teal); }
+    .source:nth-child(3n) .icon { background: var(--green); }
+    .source strong { display: block; font-size: 14px; }
+    .source span { color: var(--muted); font-size: 12px; display: block; margin-top: 3px; }
+
+    .ops {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .ops-card { padding: 24px; }
+    pre {
+      margin: 16px 0 0;
+      overflow: auto;
+      color: #d9f5ff;
+      background: #0b1220;
+      border-radius: 8px;
+      padding: 15px;
+      font: 13px/1.5 Consolas, "Courier New", monospace;
+    }
+
+    .footer {
+      padding: 42px 0;
+      color: #dce7f3;
+      background: #0b1220;
+    }
+
+    .footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .version { color: #99acc4; font-size: 13px; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: .55s ease; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 980px) {
+      .nav { height: auto; padding: 14px 0; align-items: flex-start; }
+      .navlinks { display: none; }
+      .hero-grid, .section-head, .matrix { grid-template-columns: 1fr; }
+      .hero { min-height: auto; padding-top: 44px; }
+      .process, .fields, .privacy-grid, .sources, .ops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .side-panel { position: static; }
+      .diagram { grid-template-columns: 1fr; }
+      .arrow { transform: rotate(90deg); justify-self: center; }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 18px; }
+      .facts, .process, .fields, .privacy-grid, .sources, .ops { grid-template-columns: 1fr; }
+      section { padding: 64px 0; }
+      .hero-actions .btn { width: 100%; }
+      .console-body { padding: 16px; font-size: 12px; }
+      .line { flex-direction: column; gap: 4px; }
+      .footer .wrap { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <img alt="" src="data:image/png;base64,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">
+        <span>AssetMan.net<small>AMMP_ASSETMAN_PROCESS</small></span>
+      </a>
+      <nav class="navlinks" aria-label="Navegación principal">
+        <a href="#flujo">Flujo</a>
+        <a href="#modelo">Modelo</a>
+        <a href="#privacidad">Privacidad</a>
+        <a href="#fuentes">Fuentes</a>
+        <a href="#operacion">Operación</a>
+        <a href="https://github.com/gmolina75/AMMP_ASSETMAN_INSTALLER/releases" target="_blank" rel="noopener noreferrer">Descargas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Inventario técnico para gemelos digitales de computadores.</h1>
+          <p class="lead">AMMP_ASSETMAN_PROCESS es un agente Windows en .NET Framework 4.8.1 que identifica el equipo, captura hardware, software, red, servicios, eventos y ubicación, y envía el inventario a Aurora SFA con una estructura lista para historizar cambios.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#modelo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+              Explorar modelo
+            </a>
+            <a class="btn secondary" href="#operacion">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 8l-4 4 4 4"/><path d="M17 8l4 4-4 4"/><path d="M14 4l-4 16"/></svg>
+              Ver configuración
+            </a>
+            <a class="btn secondary" href="https://github.com/gmolina75/AMMP_ASSETMAN_INSTALLER/releases" target="_blank" rel="noopener noreferrer">
+              Descargar instalador
+            </a>
+          </div>
+          <div class="facts" aria-label="Resumen del agente">
+            <div class="fact"><strong>1.8.8.0</strong><span>Versión del ensamblado</span></div>
+            <div class="fact"><strong>4.8.1</strong><span>.NET Framework</span></div>
+            <div class="fact"><strong>1:N</strong><span>Relaciones por HARDWARE_ID</span></div>
+          </div>
+        </div>
+        <div class="console reveal">
+          <div class="console-head">
+            <div class="lights"><i></i><i></i><i></i></div>
+            <span>AssetMan.net execution trace</span>
+          </div>
+          <div class="console-body">
+            <div class="line"><span class="prompt">mutex</span><span>AMMP_ASSETMAN_PROCESS instancia única</span></div>
+            <div class="line"><span class="prompt">config</span><span><span class="path">AssetMan.dat</span> descifrado o JSON inicial</span></div>
+            <div class="line"><span class="prompt">probe</span><span>{endpoint}/u/1.ashx <span class="ok">disponible</span></span></div>
+            <div class="line"><span class="prompt">task</span><span>AssetManagerNet_executer al iniciar sesión</span></div>
+            <div class="line"><span class="prompt">post</span><span>?x=asset&amp;t={token} <span class="warn">JSON + copia local</span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="flujo">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Un ciclo de inventario completo, controlado y trazable.</h2>
+            <p>El agente evita ejecuciones duplicadas, prepara configuración cifrada, registra la tarea programada y ejecuta la captura antes de publicar al endpoint configurado.</p>
+          </div>
+          <div class="section-note">Diseñado para ejecutarse en el inicio de sesión de Windows y dejar evidencia local del JSON enviado.</div>
+        </div>
+        <div class="process">
+          <article class="step reveal"><span class="num">01</span><h3>Inicio seguro</h3><p>Valida mutex, metadatos del ensamblado y notifica el inicio desde la bandeja del sistema.</p></article>
+          <article class="step reveal"><span class="num">02</span><h3>Configuración</h3><p>Lee AssetMan.dat cifrado, consume JSON inicial o solicita endpoint, token y modo de consola.</p></article>
+          <article class="step reveal"><span class="num">03</span><h3>Inventario</h3><p>Genera HARDWARE_ID, detecta virtualización y captura datos de sistema, hardware y actividad.</p></article>
+          <article class="step reveal"><span class="num">04</span><h3>Publicación</h3><p>Serializa AMM_DEVICE_REG, envía por POST, verifica respuesta y conserva copia local.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="modelo">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Modelo de datos del gemelo digital.</h2>
+            <p>La raíz AMM_DEVICE_REG representa el computador. Sus colecciones hijas se relacionan por HARDWARE_ID para reconstruir estado, historial y variaciones por fecha.</p>
+          </div>
+          <div class="section-note">Usa el buscador para encontrar componentes del JSON o filtra por dominio de inventario.</div>
+        </div>
+        <div class="matrix">
+          <aside class="side-panel">
+            <h3>Explorar campos</h3>
+            <input class="filter" id="fieldSearch" type="search" placeholder="Buscar: BIOS, red, software..." aria-label="Buscar campos">
+            <div class="chips" aria-label="Filtros de dominio">
+              <button class="chip active" data-filter="all">Todo</button>
+              <button class="chip" data-filter="hardware">Hardware</button>
+              <button class="chip" data-filter="software">Software</button>
+              <button class="chip" data-filter="red">Red</button>
+              <button class="chip" data-filter="sensible">Sensible</button>
+            </div>
+          </aside>
+          <div class="fields" id="fields">
+            <article class="field" data-kind="hardware sensible"><strong>HARDWARE_ID</strong><span>Identificador estable del computador y clave para tablas hijas.</span><em class="tag">raíz</em></article>
+            <article class="field" data-kind="hardware"><strong>hw</strong><span>Datos generales: SO, usuario, memoria, fabricante, modelo y serial.</span><em class="tag">sistema</em></article>
+            <article class="field" data-kind="hardware"><strong>bios</strong><span>Fabricante, versión, fecha, serial y datos base del sistema.</span><em class="tag">BIOS</em></article>
+            <article class="field" data-kind="software"><strong>soft[]</strong><span>Software instalado desde el registro de Windows con versión y publicador.</span><em class="tag">apps</em></article>
+            <article class="field" data-kind="software"><strong>services[]</strong><span>Servicios instalados, ruta ejecutable, modo de inicio y estado.</span><em class="tag">Windows</em></article>
+            <article class="field" data-kind="software"><strong>task[]</strong><span>Tareas programadas con descripción, nombre y estado normalizado.</span><em class="tag">scheduler</em></article>
+            <article class="field" data-kind="hardware"><strong>drives[]</strong><span>Discos, letras, sistema de archivos, capacidad, espacio libre y serial.</span><em class="tag">storage</em></article>
+            <article class="field" data-kind="hardware"><strong>cpus[]</strong><span>Procesadores, velocidad, núcleos, lógicos, vendor y cachés.</span><em class="tag">CPU</em></article>
+            <article class="field" data-kind="hardware"><strong>memories[]</strong><span>Módulos RAM, capacidad, tipo, velocidad, parte y serial.</span><em class="tag">RAM</em></article>
+            <article class="field" data-kind="hardware"><strong>videos[]</strong><span>GPU, memoria, resolución, versión y fecha de driver.</span><em class="tag">video</em></article>
+            <article class="field" data-kind="red sensible"><strong>networks[]</strong><span>Adaptadores, MAC, IP, gateway, DHCP, velocidad y estado.</span><em class="tag">red</em></article>
+            <article class="field" data-kind="sensible"><strong>historial[]</strong><span>URLs Chromium, títulos, visitas y última visita cuando está disponible.</span><em class="tag">privacidad</em></article>
+            <article class="field" data-kind="sensible"><strong>events[]</strong><span>Eventos del sistema: fuente, tipo, mensaje y fecha/hora generada.</span><em class="tag">eventos</em></article>
+            <article class="field" data-kind="sensible"><strong>imageCamera</strong><span>Imagen opcional capturada desde cámara disponible.</span><em class="tag">sensible</em></article>
+            <article class="field" data-kind="hardware"><strong>monitors[]</strong><span>Fabricante, serial, producto, año y resolución de monitores.</span><em class="tag">display</em></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="diagram reveal" aria-label="Flujo de envío del inventario">
+          <div class="node"><img alt="" src="data:image/png;base64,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"><strong>Agente Windows</strong><span>Captura inventario local, configuración cifrada y ejecución programada.</span></div>
+          <div class="arrow">→</div>
+          <div class="node"><strong>AMM_DEVICE_REG</strong><span>JSON raíz con hardware, software, red, eventos, ubicación y colecciones 1:N.</span></div>
+          <div class="arrow">→</div>
+          <div class="node"><strong>Aurora SFA</strong><span>POST a {endpoint}/u/1.ashx?x=asset&amp;t={token}, con respuesta esperada ok.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacidad" class="privacy">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Privacidad explícita para datos operativos sensibles.</h2>
+            <p>El inventario es valioso para soporte, cumplimiento y gemelos digitales, pero algunas piezas requieren política de minimización, anonimización o exclusión según el caso de uso.</p>
+          </div>
+          <div class="section-note">Recomendación: separar datos estables, variables y sensibles antes de publicarlos o entrenar modelos.</div>
+        </div>
+        <div class="privacy-grid">
+          <article class="privacy-item reveal"><div class="risk"></div><strong>imageCamera</strong><span>Deshabilitar o filtrar si no se requiere evidencia visual.</span></article>
+          <article class="privacy-item reveal"><div class="risk"></div><strong>historial</strong><span>Anonimizar URLs, títulos y patrones de navegación.</span></article>
+          <article class="privacy-item reveal"><div class="risk"></div><strong>events.MESSAGE</strong><span>Puede contener rutas, usuarios o mensajes internos.</span></article>
+          <article class="privacy-item reveal"><div class="risk"></div><strong>USERID / IPADDR</strong><span>Proteger como identificadores personales o de red.</span></article>
+          <article class="privacy-item reveal"><div class="risk"></div><strong>WINPRODID / MCADDR</strong><span>Restringir exposición y uso fuera de inventario.</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="fuentes">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Fuentes locales combinadas con intención de auditoría.</h2>
+            <p>El agente cruza APIs de Windows, WMI, registro, Hardware.Info, adaptadores de red, multimedia y navegadores Chromium cuando hay acceso disponible.</p>
+          </div>
+          <div class="section-note">Cada fuente alimenta una dimensión distinta del estado del equipo.</div>
+        </div>
+        <div class="sources">
+          <article class="source"><div class="icon">W</div><div><strong>WMI</strong><span>ComputerSystem, OperatingSystem, Processor, SystemEnclosure.</span></div></article>
+          <article class="source"><div class="icon">H</div><div><strong>Hardware.Info</strong><span>BIOS, motherboard, memoria, CPU, discos y red.</span></div></article>
+          <article class="source"><div class="icon">R</div><div><strong>Registro</strong><span>Software instalado, navegador predeterminado y datos del sistema.</span></div></article>
+          <article class="source"><div class="icon">S</div><div><strong>Servicios</strong><span>Servicios, tareas programadas y visor de eventos.</span></div></article>
+          <article class="source"><div class="icon">N</div><div><strong>Red</strong><span>IP, MAC, Wi-Fi, gateway, DHCP y estado.</span></div></article>
+          <article class="source"><div class="icon">G</div><div><strong>Ubicación</strong><span>GeoCoordinateWatcher y geocodificación inversa.</span></div></article>
+          <article class="source"><div class="icon">M</div><div><strong>Multimedia</strong><span>Cámaras, sonido, video y monitores.</span></div></article>
+          <article class="source"><div class="icon">C</div><div><strong>Chromium</strong><span>Historial local cuando la información está disponible.</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="operacion">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Operación, configuración y compilación.</h2>
+            <p>La aplicación puede configurarse de forma interactiva o con un JSON inicial que luego se convierte en AssetMan.dat cifrado.</p>
+          </div>
+          <div class="section-note">No versionar tokens reales, AssetMan.dat ni rutas internas sensibles.</div>
+        </div>
+        <div class="ops">
+          <article class="ops-card">
+            <h3>Configuración inicial</h3>
+            <p>El primer arranque puede leer AssetManConfig.json, eliminarlo y guardar la configuración cifrada.</p>
+            <pre>{
+  "token": "token",
+  "endpoint": "https://servidor/aurorasfa",
+  "minimise": true
+}</pre>
+          </article>
+          <article class="ops-card">
+            <h3>Compilación</h3>
+            <p>Requiere Windows, Visual Studio 2022 o MSBuild, .NET Framework 4.8.1 Developer Pack y restore de NuGet.</p>
+            <pre>msbuild .\AMMP_ASSETMAN_PROCESS.sln `
+  /p:Configuration=Release `
+  /p:Platform="Any CPU"</pre>
+          </article>
+          <article class="ops-card">
+            <h3>Ejecución programada</h3>
+            <p>El agente intenta crear AssetManagerNet_executer con LogonTrigger para ejecutarse al iniciar sesión.</p>
+            <pre>.\AMMP_ASSETMAN_PROCESS.exe
+{endpoint}/u/1.ashx
+AssetManagerNet_executer</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <strong>AssetMan.net | Inventario técnico para Aurora SFA</strong>
+      <span class="version">AMMP_ASSETMAN_PROCESS 1.8.8.0</span>
+    </div>
+  </footer>
+
+  <script>
+    const reveal = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('in');
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll('.reveal').forEach((el) => reveal.observe(el));
+
+    const search = document.getElementById('fieldSearch');
+    const cards = [...document.querySelectorAll('.field')];
+    const chips = [...document.querySelectorAll('.chip')];
+    let active = 'all';
+
+    function applyFilters() {
+      const q = search.value.trim().toLowerCase();
+      cards.forEach((card) => {
+        const text = card.innerText.toLowerCase();
+        const kind = card.dataset.kind || '';
+        const matchesQuery = !q || text.includes(q);
+        const matchesKind = active === 'all' || kind.includes(active);
+        card.style.display = matchesQuery && matchesKind ? '' : 'none';
+      });
+    }
+
+    search.addEventListener('input', applyFilters);
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chips.forEach((item) => item.classList.remove('active'));
+        chip.classList.add('active');
+        active = chip.dataset.filter;
+        applyFilters();
+      });
+    });
+  </script>
+</body>
+</html>
+

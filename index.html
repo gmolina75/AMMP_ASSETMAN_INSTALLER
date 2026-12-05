@@ -206,7 +206,7 @@
     .ok { color: #6ee7b7; }
     .warn { color: #ffd166; }
 
-    section { padding: 88px 0; }
+    section { padding: 88px 0; scroll-margin-top: 72px; }
     .section-head {
       display: grid;
       grid-template-columns: minmax(0, .74fr) minmax(280px, .26fr);
@@ -387,6 +387,23 @@
     }
 
     .ops-card { padding: 24px; }
+    .download-guide {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 42px;
+      align-items: start;
+    }
+    .download-guide ol { padding-left: 24px; margin: 0; }
+    .download-guide li { padding-left: 5px; margin-bottom: 14px; }
+    .download-guide p { color: #344256; }
+    .download-guide code { overflow-wrap: anywhere; }
+    .download-note {
+      margin: 24px 0 0;
+      padding: 16px 18px;
+      background: var(--soft);
+      border-radius: var(--radius);
+      font-size: 14px;
+    }
     pre {
       margin: 16px 0 0;
       overflow: auto;
@@ -418,7 +435,7 @@
     @media (max-width: 980px) {
       .nav { height: auto; padding: 14px 0; align-items: flex-start; }
       .navlinks { display: none; }
-      .hero-grid, .section-head, .matrix { grid-template-columns: 1fr; }
+      .hero-grid, .section-head, .matrix, .download-guide { grid-template-columns: 1fr; }
       .hero { min-height: auto; padding-top: 44px; }
       .process, .fields, .privacy-grid, .sources, .ops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .side-panel { position: static; }
@@ -429,6 +446,7 @@
     @media (max-width: 640px) {
       .wrap { padding: 0 18px; }
       .facts, .process, .fields, .privacy-grid, .sources, .ops { grid-template-columns: 1fr; }
+      .ops { grid-template-columns: minmax(0, 1fr); }
       section { padding: 64px 0; }
       .hero-actions .btn { width: 100%; }
       .console-body { padding: 16px; font-size: 12px; }
@@ -450,7 +468,7 @@
         <a href="#privacidad">Privacidad</a>
         <a href="#fuentes">Fuentes</a>
         <a href="#operacion">Operación</a>
-        <a href="https://github.com/gmolina75/AMMP_ASSETMAN_INSTALLER/releases" target="_blank" rel="noopener noreferrer">Descargas</a>
+        <a href="#descarga">Descargar</a>
       </nav>
     </div>
   </header>
@@ -462,13 +480,12 @@
           <h1>Inventario técnico para gemelos digitales de computadores.</h1>
           <p class="lead">AMMP_ASSETMAN_PROCESS es un agente Windows en .NET Framework 4.8.1 que identifica el equipo, captura hardware, software, red, servicios, eventos y ubicación, y envía el inventario a Aurora SFA con una estructura lista para historizar cambios.</p>
           <div class="hero-actions">
-            <a class="btn primary" href="#modelo">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-              Explorar modelo
+            <a class="btn primary" href="#descarga">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 19h16"/></svg>
+              Descargar e instalar
             </a>
-            <a class="btn secondary" href="#operacion">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 8l-4 4 4 4"/><path d="M17 8l4 4-4 4"/><path d="M14 4l-4 16"/></svg>
-              Ver configuración
+            <a class="btn secondary" href="#flujo">
+              Qué hace AssetMan
             </a>
             <a class="btn secondary" href="https://github.com/gmolina75/AMMP_ASSETMAN_INSTALLER/releases/latest" target="_blank" rel="noopener noreferrer">
               Ver última versión
@@ -491,6 +508,34 @@
             <div class="line"><span class="prompt">probe</span><span>{endpoint}/u/1.ashx <span class="ok">disponible</span></span></div>
             <div class="line"><span class="prompt">task</span><span>AssetManagerNet_executer al iniciar sesión</span></div>
             <div class="line"><span class="prompt">post</span><span>?x=asset&amp;t={token} <span class="warn">JSON + copia local</span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="descarga">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Descarga y puesta en marcha.</h2>
+            <p>Para Windows con .NET Framework 4.8.1. Necesitarás el endpoint y el token de Aurora SFA proporcionados por tu administrador.</p>
+          </div>
+        </div>
+        <div class="download-guide">
+          <div>
+            <ol>
+              <li>Abre la última versión con el botón de abajo.</li>
+              <li>En GitHub, busca <strong>Assets</strong> y descarga <code>AssetMan-VERSIÓN.zip</code>. No elijas <em>Source code</em>, <code>.sig</code> ni <code>.sha256</code> como programa.</li>
+              <li>En Windows, haz clic derecho en el ZIP y selecciona <strong>Extraer todo</strong>.</li>
+              <li>Abre la carpeta extraída y ejecuta <strong>AMMP_ASSETMAN_PROCESS.exe</strong>.</li>
+              <li>En el primer inicio, introduce el endpoint y el token cuando el programa los solicite.</li>
+            </ol>
+            <a class="btn primary" href="https://github.com/gmolina75/AMMP_ASSETMAN_INSTALLER/releases/latest" target="_blank" rel="noopener noreferrer">Abrir última versión en GitHub</a>
+          </div>
+          <div>
+            <h3>¿Qué hace?</h3>
+            <p>Recopila información del equipo, como hardware, software, red, servicios y eventos, y envía el inventario al endpoint configurado. También puede recopilar ubicación e historial de navegación cuando estén disponibles; consulta la política de privacidad de tu organización antes de ejecutarlo.</p>
+            <p class="download-note"><strong>Actualizaciones:</strong> el ZIP es portátil y no se actualiza por sí solo. La actualización automática requiere una instalación administrada configurada por un administrador con un certificado confiable.</p>
           </div>
         </div>
       </div>
@@ -637,13 +682,7 @@
           </article>
           <article class="ops-card">
             <h3>Instalación</h3>
-            <p>Distribución portátil, sin instalador gráfico. La actualización automática requiere una instalación administrada.</p>
-            <ol>
-              <li>Abra la última versión publicada y descargue su ZIP.</li>
-              <li>Extraiga todos los archivos en una carpeta.</li>
-              <li>Ejecute <strong>AMMP_ASSETMAN_PROCESS.exe</strong>.</li>
-              <li>Configure el endpoint y token en el primer arranque.</li>
-            </ol>
+            <p>Distribución portátil, sin instalador gráfico. Sigue la <a href="#descarga"><strong>guía de descarga y puesta en marcha</strong></a>. La actualización automática requiere una instalación administrada.</p>
             <p>Use permisos de administrador si necesita crear la tarea programada <strong>AssetManagerNet_executer</strong>.</p>
           </article>
         </div>
